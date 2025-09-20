@@ -1,0 +1,1713 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <style>
+        body {
+            margin: 0;
+        }
+        /* li {
+            float: left;
+        } */
+         html {
+            scroll-behavior: smooth;
+        }
+        ul {
+            margin: 0%;
+            padding: 0;
+            overflow: hidden;
+            list-style-type: none;
+            position: relative;
+            position: -webkit-sticky;
+            top: 0%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+        ul li {
+            display: flex;
+            align-items: center;
+            padding: 30px 15px;
+            font-size: 20px;
+            cursor: pointer;
+            margin: 0 10px;
+        }
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            position: fixed;
+            background-color: #565554;
+            height: 65px;
+            padding: 0 20px;
+            box-sizing: border-box;
+            z-index: 1000;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            height: 100%;
+        }
+        
+        .logo img {
+            height: 50px;
+            width: auto;
+            object-fit: contain;
+            animation: none;
+            position: static;
+            float: none;
+        }
+        
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            margin-left: auto;
+        }
+        
+        li a {
+            color: #F5D7DB;
+            text-decoration: none;
+        }
+        .content {
+            background-color: #565554;
+            opacity: 0.7;
+            position: relative;
+            top: 20vh;
+            left: 40%;
+            width: 35%;
+            max-height: 525px;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.8);
+            z-index: 500;
+        }
+        .content h1 {
+            font-size: 60px;
+            color:#eeab00;
+        }
+        .content p {
+            font-size: 25px;
+        }
+        img {
+            float: right;
+            position: absolute;
+            right: 0;
+            top: 0;
+            width: 30%;
+            animation: animate 1s ease-in-out;
+        }
+        @keyframes animate {
+            0% {
+                opacity: 0;
+                transform: scale(0.5);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+        hr {
+            background: #F5D7DB;
+            border: none;
+            height: 2px;
+            margin: 0;
+        
+        }
+        button {
+            margin-top: 15px;
+            outline: none;
+            letter-spacing: .04em;
+            font-size: 20px;
+            display: inline-block;
+            padding: 10px 20px;
+            font-size: 16px;
+            text-align: center;
+            text-decoration: none;
+            cursor: pointer;
+            border: 2px solid #3498db;
+            border-radius: 15px;
+            color: #e3dfa6;
+            background-color: #fff;
+            transition: background-color 0.3s, color 0.3s;
+            text-decoration: none;
+        }
+        button:hover {
+            background-color: #3498db;
+            color: aquamarine;
+        }
+        @media screen and (max-width: 600px) {
+            button {
+                padding: 8px 16px;
+                font-size: 14px;
+            }
+            
+            nav {
+                flex-direction: column;
+                height: auto;
+                padding: 10px;
+            }
+            
+            .nav-menu {
+                margin-top: 10px;
+            }
+            
+            ul li {
+                padding: 15px 10px;
+                font-size: 16px;
+                margin: 0 5px;
+            }
+            
+            .content {
+                left: 5%;
+                width: 90%;
+                top: 25vh;
+            }
+            
+            .gallery {
+                grid-template-columns: repeat(2, 1fr) !important;
+                gap: 15px !important;
+            }
+            
+            .gallery-row {
+                grid-template-columns: repeat(2, 1fr) !important;
+            }
+        }
+        .icon {
+            color: #F5D7DB;
+            margin-right: 5px;
+            font-size: 22px;
+        }
+        li:hover a {
+            color: darkorange;
+        }
+         form {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        form input[type="text"] {
+            padding: 10px 15px;
+            border: 2px solid #F5D7DB;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.9);
+            color: #333;
+            font-size: 14px;
+            outline: none;
+            width: 200px;
+        }
+        
+        form input[type="text"]:focus {
+            border-color: #E8BCB9;
+            box-shadow: 0 0 5px rgba(232, 188, 185, 0.5);
+        }
+        
+        form button {
+            padding: 8px 12px;
+            border: 2px solid #F5D7DB;
+            border-radius: 20px;
+            background: #F5D7DB;
+            color: #333;
+            cursor: pointer;
+            margin: 0;
+            transition: all 0.3s;
+        }
+        
+        form button:hover {
+            background: #E8BCB9;
+            border-color: #E8BCB9;
+            color: #fff;
+        }
+        .first{
+            background-image: url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+            min-height: 100vh;
+        }
+        .second{
+            background-color: #565554;
+            opacity: 0.9;
+            background-size: cover;
+            background-position: center;
+            min-height: 100vh;
+            padding: 10px 20px 40px 20px;
+        }
+        .second h1 {
+            text-align: center;
+            color: #F5D7DB;
+            font-size: 50px;
+            padding-top: 10px;
+            margin-bottom: 40px;
+        }
+        
+        .gallery {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .gallery-row {
+            display: grid;
+            gap: 20px;
+            justify-content: center;
+        }
+        
+        .gallery-row.row-7 {
+            grid-template-columns: repeat(7, 1fr);
+        }
+        
+        .gallery-row.row-6 {
+            grid-template-columns: repeat(6, 1fr);
+        }
+        
+        .restaurant-card {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+            width: 180px;
+            margin: 0 auto;
+        }
+        
+        .restaurant-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+        }
+        
+        .restaurant-card img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            animation: none;
+            position: static;
+            float: none;
+        }
+        
+        .restaurant-name {
+            padding: 12px 15px;
+            font-size: 16px;
+            font-weight: bold;
+            color: #333;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.95);
+            min-height: 20px;
+        }
+
+        .third{
+            background-color: #625d59;
+            opacity: 0.9;
+            background-position: center;
+            min-height: 100vh;
+            padding: 10px 20px 40px 20px;
+        }
+        .third h1 {
+            text-align: center;
+            color: #F5D7DB;
+            font-size: 50px;
+            padding-top: 10px;
+            margin-bottom: 20px;
+        }
+        .third > p {
+            font-size: 1.2rem;
+            text-align: center;
+            color: #F5D7DB;
+            opacity: 0.9;
+            margin-bottom: 40px;
+        }
+        
+        .options-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .third .option-card {
+            background: white;
+            border-radius: 15px;
+            text-align: center;
+            padding: 25px;
+            margin: 15px;
+            max-width: 250px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+            display: inline-block;
+        }
+
+        .third .option-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+
+        .third .option-card i {
+            font-size: 2.5rem;
+            color: #ff6f61;
+            margin-bottom: 15px;
+        }
+
+        .third .option-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+            color: #222;
+        }
+
+        .third .option-card p {
+            font-size: 0.95rem;
+            color: #666;
+        }
+
+       @media (min-width: 768px) {
+            .options-container {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                justify-items: center;
+                gap: 20px;
+                max-width: 1200px;
+                margin: 0 auto;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .options-container {
+                display: grid;
+                grid-template-columns: repeat(4, 1fr);
+                justify-items: center;
+                gap: 20px;
+                max-width: 1200px;
+                margin: 0 auto;
+            }
+            
+            /* Center the last 2 items in the second row */
+            .options-container .option-card:nth-child(5) {
+                grid-column-start: 2;
+            }
+        }
+        
+        .fourth{
+            background-color: #625d59;
+            opacity: 0.9;
+            background-position: center;
+            min-height: 100vh;
+        }
+        .fourth h1 {
+            text-align: center;
+            color: #F5D7DB;
+            font-size: 50px;
+            padding-top: 10px;
+            margin-bottom: 20px;
+        }
+        .fourth p {
+            font-size: 1.2rem;
+            text-align: center;
+            color: #F5D7DB;
+            opacity: 0.9;
+            margin-bottom: 40px;
+        }
+          .locations-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            padding: 20px 0;
+        }
+
+        .location-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            transition: all 0.4s ease;
+            position: relative;
+        }
+
+        .location-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .location-header {
+            background: linear-gradient(45deg, #ff6f61, #ff8a65);
+            color: white;
+            padding: 25px;
+            text-align: center;
+            position: relative;
+        }
+
+        .location-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="20" cy="20" r="2" fill="rgba(255,255,255,0.1)"/><circle cx="80" cy="40" r="1" fill="rgba(255,255,255,0.1)"/><circle cx="40" cy="80" r="1.5" fill="rgba(255,255,255,0.1)"/></svg>');
+        }
+
+        .location-header i {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .location-header h2 {
+            font-size: 1.8rem;
+            margin: 0;
+            position: relative;
+            z-index: 1;
+        }
+
+        .restaurants-list {
+            padding: 25px;
+        }
+
+        .restaurant-item {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            margin: 10px 0;
+            background: rgba(245, 215, 219, 0.1);
+            border-radius: 10px;
+            border-left: 4px solid #ff6f61;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .restaurant-item:hover {
+            background: rgba(245, 215, 219, 0.2);
+            transform: translateX(10px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .restaurant-item i {
+            font-size: 1.5rem;
+            color: #ff6f61;
+            margin-right: 15px;
+            width: 25px;
+            text-align: center;
+        }
+
+        .restaurant-details h3 {
+            margin: 0 0 5px 0;
+            color: #333;
+            font-size: 1.2rem;
+        }
+
+        .restaurant-details p {
+            margin: 0;
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .view-all-btn {
+            display: block;
+            width: calc(100% - 50px);
+            margin: 20px 25px;
+            padding: 12px;
+            background: linear-gradient(45deg, #ff6f61, #ff8a65);
+            color: white;
+            text-align: center;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .view-all-btn:hover {
+            background: linear-gradient(45deg, #e55a4f, #ff7043);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 111, 97, 0.4);
+        }
+
+        /* Special Featured Section */
+        .featured-section {
+            margin: 60px 0;
+            text-align: center;
+        }
+
+        .featured-section h2 {
+            color: #F5D7DB;
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+        }
+
+        .featured-restaurants {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .featured-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .featured-card:hover {
+            transform: translateY(-8px);
+        }
+
+        .featured-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .featured-info {
+            padding: 20px;
+        }
+
+        .featured-info h3 {
+            margin: 0 0 10px 0;
+            color: #333;
+            font-size: 1.3rem;
+        }
+
+        .featured-info p {
+            color: #666;
+            margin: 0 0 10px 0;
+        }
+
+        .location-tag {
+            background: #ff6f61;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            display: inline-block;
+        }
+
+        /* Responsive Design */
+        @media screen and (max-width: 768px) {
+            .nav-menu ul li {
+                padding: 15px 8px;
+                font-size: 16px;
+                margin: 0 5px;
+            }
+            
+            .page-header h1 {
+                font-size: 2.5rem;
+            }
+            
+            .page-header p {
+                font-size: 1.1rem;
+                padding: 0 10px;
+            }
+            
+            .locations-container {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .main-content {
+                padding: 120px 15px 40px 15px;
+            }
+        }
+        .fifth{
+            background-color: #847769;
+            opacity: 0.9;
+            background-position: center;
+            min-height: 100vh;
+        }
+        .fifth h1 {
+            text-align: center;
+            color: #F5D7DB;
+            font-size: 50px;
+            padding-top: 10px;
+            margin-bottom: 20px;
+        }
+        .fifth p {
+            font-size: 1.2rem;
+            text-align: center;
+            color: #F5D7DB;
+            opacity: 0.9;
+            margin-bottom: 40px;
+        }
+         .feedback-section {
+            padding: 60px 20px;
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .feedback-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .section-header h1 {
+            font-size: 3rem;
+            color: #333;
+            margin-bottom: 15px;
+            position: relative;
+        }
+
+        .section-header h1::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(45deg, #ff6f61, #ff8a65);
+            border-radius: 2px;
+        }
+
+        .section-header p {
+            font-size: 1.2rem;
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .feedback-form {
+            display: grid;
+            gap: 25px;
+        }
+
+        .form-group {
+            position: relative;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 15px 20px;
+            border: 2px solid #e0e0e0;
+            border-radius: 15px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: rgba(255, 255, 255, 0.9);
+            box-sizing: border-box;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #ff6f61;
+            box-shadow: 0 0 15px rgba(255, 111, 97, 0.2);
+            background: white;
+        }
+
+        .form-group textarea {
+            min-height: 120px;
+            resize: vertical;
+            font-family: Arial, sans-serif;
+        }
+        /* Star Rating Styles */
+.star-rating {
+    display: flex;
+    gap: 5px;
+    margin: 10px 0;
+}
+
+.star {
+    font-size: 2rem;
+    color: #ddd;
+    cursor: pointer;
+    transition: color 0.2s ease;
+    user-select: none;
+}
+
+.star:hover,
+.star.hover {
+    color: #ffb400;
+}
+
+.star.active {
+    color: #ff6f61;
+}
+
+.rating-group {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+#rating-text {
+    font-weight: bold;
+    color: #666;
+}
+
+/* Form Error Styles */
+.form-group input.error,
+.form-group select.error,
+.form-group textarea.error {
+    border-color: #e74c3c !important;
+    box-shadow: 0 0 15px rgba(231, 76, 60, 0.2) !important;
+}
+
+.error-message {
+    color: #e74c3c;
+    font-size: 0.9rem;
+    margin-top: 5px;
+    display: block;
+}
+
+.general-error {
+    background: #ffe6e6;
+    color: #e74c3c;
+    padding: 10px 15px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    display: none;
+    border-left: 4px solid #e74c3c;
+}
+
+.success-message {
+    background: #e8f5e8;
+    color: #2d5a2d;
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    border-left: 4px solid #27ae60;
+    animation: slideDown 0.3s ease;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Submit Button Styles */
+.submit-btn {
+    background: linear-gradient(45deg, #ff6f61, #ff8a65);
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    border-radius: 25px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.submit-btn:hover:not(:disabled) {
+    background: linear-gradient(45deg, #e55a4f, #ff7043);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(255, 111, 97, 0.4);
+}
+
+.submit-btn:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Loading animation */
+.fa-spinner {
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+
+        
+        /* Footer */
+ .footer-bottom {
+            border-top: 1px solid rgba(245, 215, 219, 0.2);
+            padding-top: 1.5rem;
+            text-align: center;
+            color: rgba(245, 215, 219, 0.8);
+        }
+
+        .footer-bottom p {
+            margin: 0.5rem 0;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .footer-logo i {
+            font-size: 2rem;
+            color: #ff6f61;
+        }
+
+        .footer-logo h3 {
+            color: #F5D7DB;
+            margin: 0;
+        }
+
+        /* Responsive Design */
+        @media screen and (max-width: 768px) {
+            footer {
+                padding: 2rem 1rem 1rem;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+            
+            .newsletter-form {
+                flex-direction: column;
+            }
+            
+            .social-links {
+                justify-content: center;
+            }
+        }
+    </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lucknow Delights</title>
+    <link rel="icon" type="image/logo" href="logo.jpg">
+
+</head>
+<body>
+    <section class="first">
+        <div id="home">
+            <nav>
+                <div class="logo">
+                    <img src="images/LOGO.png" alt="Lucknow Delight Logo">
+                </div>
+                
+                <div class="nav-menu">
+                    <ul> 
+                        <li><span class="fa fa-home icon"></span><a href="#home">Home</a></li>
+                        <li><span class="fa fa-utensils icon"></span><a href="#second">Restaurants</a></li>
+                        <li><span class="fa fa-concierge-bell icon"></span><a href="#third">Menu</a></li>
+                        <li><span class="fa fa-map-marker-alt icon"></span><a href="#fourth">Places</a></li>
+                        <li><span class="fa fa-envelope icon"></span><a href="#fifth">Contact</a></li>
+                        <li>
+                            <form action="/action_page.php">
+                                <input type="text" placeholder="Search your Restaurant.." name="search">
+                                <button type="submit"><i class="fa fa-search"></i></button>
+                            </form>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+            <div class="content">
+                <h1>
+                    <b>Best Restaurants In Lucknow</b>
+                </h1>
+                <p style="color: #ffdd00;font-size: 28px;">
+                    <b>Explore the Culinary Delights of Lucknow</b>
+                </p>
+                <p style="color: #ffdd00;">Welcome to Lucknow, a city known for its rich history and delectable cuisine. Indulge your taste buds in the culinary delights that the city has to offer. Here's a curated list of the best restaurants in Lucknow, promising an unforgettable dining experience.</p>
+            </div>
+        </div>
+    </section>
+    <hr>
+    <section class="second" id="second">
+            <h1><b>Explore Restaurants & Delights</b></h1>
+            <div class="gallery">
+                <!-- Row 1: 7 Restaurants -->
+                <div class="gallery-row row-7">
+                    <a href="tunday kababi.html" style="text-decoration: none; color: inherit;">
+                        <div class="restaurant-card">
+                        <img src="images/logo tundey project3.webp" alt="Restaurant 1">
+                        <div class="restaurant-name">Tunday Kababi</div>
+                    </div>
+                    </a>
+                    <a href="dastarkhwan.html" style="text-decoration: none; color: inherit;">
+                        <div class="restaurant-card">
+                        <img src="images/dastarkhwan4.jpg" alt="Restaurant 2">
+                        <div class="restaurant-name">Dastarkhwan</div>
+                    </div>
+                    </a>
+                    <a href="royal cafe.html" style="text-decoration: none; color: inherit;">
+                        <div class="restaurant-card">
+                        <img src="images/royal-cafe-5.webp" alt="Restaurant 3">
+                        <div class="restaurant-name">Royal Cafe</div>
+                    </div>
+                    </a>
+                    <a href="sky bar.html" style="text-decoration: none; color: inherit;">
+                        <div class="restaurant-card">
+                        <img src="images/sky1.jpg" alt="Restaurant 4">
+                        <div class="restaurant-name">Sky Bar</div>
+                    </div>
+                    </a>
+                    <a href="moti mahal.html" style="text-decoration: none; color: inherit;">
+                        <div class="restaurant-card">
+                        <img src="images/moti1.jpg" alt="Restaurant 5">
+                        <div class="restaurant-name">Moti Mahal</div>
+                    </div>
+                    </a>
+                    <a href="sahib cafe.html" style="text-decoration: none; color: inherit;">
+                        <div class="restaurant-card">
+                        <img src="images/sahib-cafe 16.jpg" alt="Restaurant 6">
+                        <div class="restaurant-name">Sahib Cafe</div>
+                    </div>
+                    </a>
+                    <a href="sepia.html" style="text-decoration: none; color: inherit;">
+                        <div class="restaurant-card">
+                        <img src="images/sepia 1.jpg" alt="Restaurant 7">
+                        <div class="restaurant-name">Sepia Restaurant</div>
+                    </div>
+                    </a>
+                </div>
+
+                <!-- Row 2: 7 Restaurants -->
+                <div class="gallery-row row-7">
+                    <a href="cappuccino.html" style="text-decoration: none; color: inherit;">
+
+                        <div class="restaurant-card">
+                        <img src="images/cappuccino20.jpg" alt="Restaurant 8">
+                        <div class="restaurant-name">Cappuccino Blast</div>
+                        </div>
+                    </a>
+                    <a href="rooca.html" style="text-decoration: none; color: inherit;">
+                        <div class="restaurant-card">
+                        <img src="images/rooca1.webp" alt="Restaurant 9">
+                        <div class="restaurant-name">Rooca</div>
+                    </div>
+                    </a>
+                    <a href="pack n chew.html" style="text-decoration: none; color: inherit;">
+                        <div class="restaurant-card">
+                        <img src="images/pack n chew 7.jpg" alt="Restaurant 10">
+                        <div class="restaurant-name">Pack-Chew</div>
+                    </div>
+                    </a>
+                    <a href="marine room.html" style="text-decoration: none; color: inherit;">
+                        <div class="restaurant-card">
+                        <img src="images/marine room 8.webp" alt="Restaurant 11">
+                        <div class="restaurant-name">Marine room</div>
+                    </div>
+                    </a>
+                    <a href="dining.html" style="text-decoration: none; color: inherit;">
+                        <div class="restaurant-card">
+                        <img src="images/l14 2.jpg" alt="Restaurant 12">
+                        <div class="restaurant-name">L-14 Dining</div>
+                    </div>
+                    </a>
+                    <a href="azarak.html" style="text-decoration: none; color: inherit;">
+                        <div class="restaurant-card">
+                        <img src="images/azrak-restaurant 10.jpg" alt="Restaurant 13">
+                        <div class="restaurant-name">Azrak Restaurant</div>
+                    </div>
+                    </a>
+                    <a href="kava.html" style="text-decoration: none; color: inherit;">
+                        <div class="restaurant-card">
+                        <img src="images/kava-restaurant12.jpg" alt="Restaurant 14">
+                        <div class="restaurant-name">Kava Restaurant</div>
+                    </div>
+                    </a>
+                </div>
+
+                <!-- Row 3: 6 Restaurants -->
+                <div class="gallery-row row-6">
+                   <a href="garden grille.html" style="text-decoration: none; color: inherit;"> 
+                    <div class="restaurant-card">
+                        <img src="images/Garden-Grille-1.jpg" alt="Restaurant 15">
+                        <div class="restaurant-name">Garden Grille</div>
+                    </div>
+                   </a>
+                    <a href="lukjin.html" style="text-decoration: none; color: inherit;">
+                        <div class="restaurant-card">
+                        <img src="images/luk jin 14.jpg" alt="Restaurant 16">
+                        <div class="restaurant-name">Luk-jin</div>
+                    </div>
+                    </a>
+                    <a href="mainland china.html" style="text-decoration: none; color: inherit;">
+                        <div class="restaurant-card">
+                        <img src="images/mainland-china-17.jpg" alt="Restaurant 17">
+                        <div class="restaurant-name">Mainland China</div>
+                    </div>
+                    </a>
+                    <a href="sheroes.html" style="text-decoration: none; color: inherit;">
+                        <div class="restaurant-card">
+                        <img src="images/sheroes-19.jpg" alt="Restaurant 18">
+                        <div class="restaurant-name">Sheroes Restaurant</div>
+                    </div>
+                    </a>
+                    <a href="milan.html" style="text-decoration: none; color: inherit;">
+                        <div class="restaurant-card">
+                        <img src="images/milan1.webp" alt="Restaurant 19">
+                        <div class="restaurant-name">Milan Restaurant</div>
+                    </div>
+                    </a>
+                    <a href="oudhyana.html" style="text-decoration: none; color: inherit;">
+                        <div class="restaurant-card">
+                        <img src="images/oudhyana.avif" alt="Restaurant 20">
+                        <div class="restaurant-name">Oudhyana </div>
+                    </div>
+                    </a>
+                </div>
+            </div>
+    </section>
+    <hr>
+  <section class="third" id="third">
+    <h1><b>Your Meal, Your Choice </b></h1>
+    <p>Choose your craving – Breakfast, Brunch, Lunch, Dinner, Snacks or Dessert – and find top restaurants instantly.</p>
+    
+    <div class="option-card">
+      <i class="fas fa-mug-hot"></i>
+      <h3>Breakfast</h3>
+      <p>Start your day with the best breakfast spots in Lucknow.</p>
+    </div>
+
+    <div class="option-card">
+      <i class="fas fa-bread-slice"></i>
+      <h3>Brunch</h3>
+      <p>Enjoy a late-morning meal with amazing brunch restaurants.</p>
+    </div>
+
+    <div class="option-card">
+      <i class="fas fa-utensils"></i>
+      <h3>Lunch</h3>
+      <p>Find restaurants serving delicious lunch menus in Lucknow.</p>
+    </div>
+
+    <div class="option-card">
+      <i class="fas fa-leaf"></i>
+      <h3>Dinner</h3>
+      <p>Enjoy fine dining and traditional Awadhi dinners.</p>
+    </div>
+
+    <div class="option-card">
+      <i class="fas fa-pizza-slice"></i>
+      <h3>Snacks</h3>
+      <p>Perfect spots for evening bites and quick snacks.</p>
+    </div>
+
+    <div class="option-card">
+      <i class="fas fa-ice-cream"></i>
+      <h3>Desserts</h3>
+      <p>Satisfy your sweet tooth with the best dessert places.</p>
+    </div>
+</section>
+    <hr>
+    <section class="fourth" id="fourth">
+       <div class="main-content">
+        <div class="page-header">
+            <h1><b>Restaurants by Location</b></h1>
+            <p>Discover the best dining spots across Lucknow's most popular areas. From historic Chowk to modern Gomti Nagar, find top restaurants in every corner of the city.</p>
+        </div>
+
+        <div class="locations-container">
+            <!-- Hazratganj Area -->
+            <div class="location-card">
+                <div class="location-header">
+                    <i class="fas fa-building"></i>
+                    <h2>Hazratganj</h2>
+                </div>
+                <div class="restaurants-list">
+                    <div class="restaurant-item">
+                        <i class="fas fa-utensils"></i>
+                        <a href="royal cafe.html" style="text-decoration: none; color: inherit;">
+                            <div class="restaurant-details">
+                            <h3>Royal Cafe</h3>
+                            <p>Famous for basket chaat and kulfi</p>
+                        </div>
+                        </a>
+                    </div>
+                    <div class="restaurant-item">
+                        <i class="fas fa-coffee"></i>
+                        <a href="cappuccino.html" style="text-decoration: none; color: inherit;">
+                        <div class="restaurant-details">
+                            <h3>Cappuccino Blast</h3>
+                            <p>Premium coffee and desserts</p>
+                        </div>
+                    </a>
+                    </div>
+                    <div class="restaurant-item">
+                        <i class="fas fa-drumstick-bite"></i>
+                        <a href="moti mahal.html" style="text-decoration: none; color: inherit;">
+                        <div class="restaurant-details">
+                            <h3>Moti Mahal</h3>
+                            <p>Authentic Awadhi cuisine</p>
+                        </div>
+                        </a>
+                    </div>
+                </div>
+                <button class="view-all-btn">View All in Hazratganj</button>
+            </div>
+
+            <!-- Chowk Area -->
+            <div class="location-card">
+                <div class="location-header">
+                    <i class="fas fa-mosque"></i>
+                    <h2>Chowk</h2>
+                </div>
+                <div class="restaurants-list">
+                    <div class="restaurant-item">
+                        <i class="fas fa-fire"></i>
+                        <a href="tunday kababi.HTML" style="text-decoration: none; color: inherit;">
+                        <div class="restaurant-details">
+                            <h3>Tunday Kababi</h3>
+                            <p>World famous galouti kebabs</p>
+                        </div>
+                        </a>
+                    </div>
+                    <div class="restaurant-item">
+                        <i class="fas fa-utensils"></i>
+                        <a href="dastarkhwan.html" style="text-decoration: none; color: inherit;">
+                        <div class="restaurant-details">
+                            <h3>Dastarkhwan</h3>
+                            <p>Traditional Lucknowi biryani</p>
+                        </div>
+                        </a>
+                    </div>
+                    <div class="restaurant-item">
+                        <i class="fas fa-bread-slice"></i>
+                        <a href="dastarkhwan.html" style="text-decoration: none; color: inherit;">
+                        <div class="restaurant-details">
+                            <h3>Wahid Biryani</h3>
+                            <p>Historic biryani specialist</p>
+                        </div>
+                        </a>
+                    </div>
+                </div>
+                <button class="view-all-btn">View All in Chowk</button>
+            </div>
+
+            <!-- Gomti Nagar -->
+            <div class="location-card">
+                <div class="location-header">
+                    <i class="fas fa-city"></i>
+                    <h2>Gomti Nagar</h2>
+                </div>
+                <div class="restaurants-list">
+                    <div class="restaurant-item">
+                        <i class="fas fa-cocktail"></i>
+                        <a href="sky bar.html" style="text-decoration: none; color: inherit;">
+                        <div class="restaurant-details">
+                            <h3>Sky Bar</h3>
+                            <p>Rooftop dining with city views</p>
+                        </div>
+                        </a>
+                    </div>
+                    <div class="restaurant-item">
+                        <i class="fas fa-leaf"></i>
+                        <a href="sepia.html" style="text-decoration: none; color: inherit;">
+                        <div class="restaurant-details">
+                            <h3>Sepia Restaurant</h3>
+                            <p>Fine dining experience</p>
+                        </div>
+                        </a>
+                    </div>
+                    <div class="restaurant-item">
+                        <i class="fas fa-wine-glass"></i>
+                        <a href="dining.html" style="text-decoration: none; color: inherit;">
+                        <div class="restaurant-details">
+                            <h3>L-14 Dining</h3>
+                            <p>Contemporary cuisine</p>
+                        </div>
+                        </a>
+                    </div>
+                </div>
+                <button class="view-all-btn">View All in Gomti Nagar</button>
+            </div>
+
+            <!-- Indira Nagar -->
+            <div class="location-card">
+                <div class="location-header">
+                    <i class="fas fa-home"></i>
+                    <h2>Indira Nagar</h2>
+                </div>
+                <div class="restaurants-list">
+                    <div class="restaurant-item">
+                        <i class="fas fa-pizza-slice"></i>
+                        <a href="pack n chew.html" style="text-decoration: none; color: inherit;">
+                        <div class="restaurant-details">
+                            <h3>Pack-Chew</h3>
+                            <p>Popular fast food chain</p>
+                        </div>
+                        </a>
+                    </div>
+                    <div class="restaurant-item">
+                        <i class="fas fa-fish"></i>
+                        <a href="marine room.html" style="text-decoration: none; color: inherit;">
+                        <div class="restaurant-details">
+                            <h3>Marine Room</h3>
+                            <p>Seafood specialist</p>
+                        </div>
+                        </a>
+                    </div>
+                    <div class="restaurant-item">
+                        <i class="fas fa-seedling"></i>
+                        <a href="garden grille.html" style="text-decoration: none; color: inherit;">
+                        <div class="restaurant-details">
+                            <h3>Garden Grille</h3>
+                            <p>Garden dining experience</p>
+                        </div>
+                        </a>
+                    </div>
+                </div>
+                <button class="view-all-btn">View All in Indira Nagar</button>
+            </div>
+
+            <!-- Alambagh -->
+            <div class="location-card">
+                <div class="location-header">
+                    <i class="fas fa-tree"></i>
+                    <h2>Alambagh</h2>
+                </div>
+                <div class="restaurants-list">
+                    <div class="restaurant-item">
+                        <i class="fas fa-dragon"></i>
+                        <a href="mainland china.html" style="text-decoration: none; color: inherit;">
+                        <div class="restaurant-details">
+                            <h3>Mainland China</h3>
+                            <p>Authentic Chinese cuisine</p>
+                        </div>
+                        </a>
+                    </div>
+                    <div class="restaurant-item">
+                        <i class="fas fa-utensils"></i>
+                        <a href="kava.html" style="text-decoration: none; color: inherit;">
+                        <div class="restaurant-details">
+                            <h3>Kava Restaurant</h3>
+                            <p>Multi-cuisine dining</p>
+                        </div>
+                        </a>
+                    </div>
+                    <div class="restaurant-item">
+                        <i class="fas fa-heart"></i>
+                        <a href="sheroes.html" style="text-decoration: none; color: inherit;">
+                        <div class="restaurant-details">
+                            <h3>Sheroes Restaurant</h3>
+                            <p>Social impact dining</p>
+                        </div>
+                        </a>
+                    </div>
+                </div>
+                <button class="view-all-btn">View All in Alambagh</button>
+            </div>
+
+            <!-- Aliganj -->
+            <div class="location-card">
+                <div class="location-header">
+                    <i class="fas fa-star"></i>
+                    <h2>Aliganj</h2>
+                </div>
+                <div class="restaurants-list">
+                    <div class="restaurant-item">
+                        <i class="fas fa-crown"></i>
+                        <a href="oudhyana.html" style="text-decoration: none; color: inherit;">
+                        <div class="restaurant-details">
+                            <h3>Oudhyana</h3>
+                            <p>Heritage hotel dining</p>
+                        </div>
+                        </a>
+                    </div>
+                    <div class="restaurant-item">
+                        <i class="fas fa-glass-martini"></i>
+                        <a href="azarak.html" style="text-decoration: none; color: inherit;">
+                        <div class="restaurant-details">
+                            <h3>Azrak Restaurant</h3>
+                            <p>Elegant dining experience</p>
+                        </div>
+                        </a>
+                    </div>
+                    <div class="restaurant-item">
+                        <i class="fas fa-utensils"></i>
+                        <a href="milan.html" style="text-decoration: none; color: inherit;">
+                        <div class="restaurant-details">
+                            <h3>Milan Restaurant</h3>
+                            <p>Family dining favorite</p>
+                        </div>
+                        </a>
+                    </div>
+                </div>
+                <button class="view-all-btn">View All in Aliganj</button>
+            </div>
+        </div>
+
+        <!-- Featured Section 
+        <div class="featured-section">
+            <h2>Must-Try Restaurants This Week</h2>
+            <div class="featured-restaurants">
+                <div class="featured-card">
+                    <img src="images/logo tundey project3.webp" alt="Tunday Kababi">
+                    <div class="featured-info">
+                        <h3>Tunday Kababi</h3>
+                        <p>Experience the legendary galouti kebabs that melt in your mouth.</p>
+                        <span class="location-tag">Chowk</span>
+                    </div>
+                </div>
+                <div class="featured-card">
+                    <img src="images/sky1.jpg" alt="Sky Bar">
+                    <div class="featured-info">
+                        <h3>Sky Bar</h3>
+                        <p>Enjoy panoramic city views with premium cocktails and dining.</p>
+                        <span class="location-tag">Gomti Nagar</span>
+                    </div>
+                </div>
+                <div class="featured-card">
+                    <img src="images/royal-cafe-5.webp" alt="Royal Cafe">
+                    <div class="featured-info">
+                        <h3>Royal Cafe</h3>
+                        <p>Home to the famous basket chaat and traditional kulfi.</p>
+                        <span class="location-tag">Hazratganj</span>
+                    </div>
+                </div>
+            </div>
+        </div>-->
+    </div>
+    </section>
+    <hr>
+    <section class="fifth" id="fifth">
+       <h1><b>Feedback & Contact</b></h1>
+       <p>Share your thoughts, report restaurant changes, or connect with our team to help make this the best restaurant guide for Lucknow.</p>
+        <section class="feedback-section">
+            <div class="feedback-container">
+                <div class="section-header">
+                    <h1><i class="fas fa-comments"></i> Share Your Feedback</h1>
+                    <p>We value your opinion! Help us improve by sharing your dining experience and suggestions. Your feedback helps us serve you better and discover new culinary gems in Lucknow.</p>
+                </div>
+
+                <form class="feedback-form" action="#" method="POST">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="name"><i class="fas fa-user"></i> Full Name</label>
+                            <input type="text" id="name" name="name" placeholder="Enter your full name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email"><i class="fas fa-envelope"></i> Email Address</label>
+                            <input type="email" id="email" name="email" placeholder="Enter your email" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="phone"><i class="fas fa-phone"></i> Phone Number</label>
+                            <input type="tel" id="phone" name="phone" placeholder="Enter your phone number">
+                        </div>
+                        <div class="form-group">
+                            <label for="restaurant"><i class="fas fa-utensils"></i> Restaurant Visited</label>
+                            <select id="restaurant" name="restaurant">
+                                <option value="">Select a restaurant</option>
+                                <option value="tunday-kababi">Tunday Kababi</option>
+                                <option value="royal-cafe">Royal Cafe</option>
+                                <option value="dastarkhwan">Dastarkhwan</option>
+                                <option value="sky-bar">Sky Bar</option>
+                                <option value="moti-mahal">Moti Mahal</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="rating"><i class="fas fa-star"></i> Overall Rating</label>
+                        <div class="rating-group">
+                            <div class="star-rating">
+                                <span class="star" data-rating="1">★</span>
+                                <span class="star" data-rating="2">★</span>
+                                <span class="star" data-rating="3">★</span>
+                                <span class="star" data-rating="4">★</span>
+                                <span class="star" data-rating="5">★</span>
+                            </div>
+                            <span id="rating-text">Click to rate</span>
+                        </div>
+                        <input type="hidden" id="rating" name="rating" value="">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="subject"><i class="fas fa-tag"></i> Subject</label>
+                        <input type="text" id="subject" name="subject" placeholder="Brief subject of your feedback" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message"><i class="fas fa-comment-alt"></i> Your Feedback</label>
+                        <textarea id="message" name="message" placeholder="Share your detailed experience, suggestions, or any comments..." required></textarea>
+                    </div>
+
+                    <button type="submit" class="submit-btn">
+                        <i class="fas fa-paper-plane"></i> Send Feedback
+                    </button>
+                </form>
+            </div>
+             <div class="footer-bottom">
+            <p>&copy; 2025 Lucknow Delights. All rights reserved.</p>
+            <p>Crafted with <i class="fas fa-heart" style="color: #ff6f61;"></i> for food lovers in Lucknow</p>
+        </div>
+    </footer>
+    </section>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+    const stars = document.querySelectorAll('.star');
+    const ratingInput = document.getElementById('rating');
+    const ratingText = document.getElementById('rating-text');
+    const feedbackForm = document.querySelector('.feedback-form');
+    
+    // Star rating system
+    stars.forEach((star, index) => {
+        star.addEventListener('click', function() {
+            const rating = this.getAttribute('data-rating');
+            ratingInput.value = rating;
+            
+            // Update star display
+            updateStars(rating);
+            
+            // Update rating text
+            const ratingTexts = {
+                '1': 'Poor (1/5)',
+                '2': 'Fair (2/5)',
+                '3': 'Good (3/5)',
+                '4': 'Very Good (4/5)',
+                '5': 'Excellent (5/5)'
+            };
+            ratingText.textContent = ratingTexts[rating];
+        });
+        
+        // Hover effects
+        star.addEventListener('mouseenter', function() {
+            const rating = this.getAttribute('data-rating');
+            updateStars(rating, true);
+        });
+    });
+    
+    // Reset stars on mouse leave
+    document.querySelector('.star-rating').addEventListener('mouseleave', function() {
+        const currentRating = ratingInput.value;
+        updateStars(currentRating);
+    });
+    
+    function updateStars(rating, isHover = false) {
+        stars.forEach((star, index) => {
+            const starRating = star.getAttribute('data-rating');
+            star.classList.remove('active', 'hover');
+            
+            if (starRating <= rating) {
+                if (isHover) {
+                    star.classList.add('hover');
+                } else {
+                    star.classList.add('active');
+                }
+            }
+        });
+    }
+    
+    // Form validation and submission
+    feedbackForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        // Get form data
+        const formData = new FormData(this);
+        const data = {};
+        for (let [key, value] of formData.entries()) {
+            data[key] = value;
+        }
+        
+        // Validate required fields
+        if (!validateForm(data)) {
+            return;
+        }
+        
+        // Show loading state
+        const submitBtn = this.querySelector('.submit-btn');
+        const originalText = submitBtn.innerHTML;
+        submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
+        submitBtn.disabled = true;
+        
+        // Simulate form submission (replace with actual API call)
+        setTimeout(() => {
+            handleFormSubmission(data, submitBtn, originalText);
+        }, 2000);
+    });
+    
+    function validateForm(data) {
+        let isValid = true;
+        const errors = [];
+        
+        // Check required fields
+        if (!data.name || data.name.trim() === '') {
+            showFieldError('name', 'Name is required');
+            isValid = false;
+        }
+        
+        if (!data.email || data.email.trim() === '') {
+            showFieldError('email', 'Email is required');
+            isValid = false;
+        } else if (!isValidEmail(data.email)) {
+            showFieldError('email', 'Please enter a valid email');
+            isValid = false;
+        }
+        
+        if (!data.subject || data.subject.trim() === '') {
+            showFieldError('subject', 'Subject is required');
+            isValid = false;
+        }
+        
+        if (!data.message || data.message.trim() === '') {
+            showFieldError('message', 'Message is required');
+            isValid = false;
+        }
+        
+        if (!data.rating || data.rating === '') {
+            showError('Please select a rating');
+            isValid = false;
+        }
+        
+        return isValid;
+    }
+    
+    function showFieldError(fieldName, message) {
+        const field = document.getElementById(fieldName);
+        const formGroup = field.closest('.form-group');
+        
+        // Remove existing error
+        const existingError = formGroup.querySelector('.error-message');
+        if (existingError) {
+            existingError.remove();
+        }
+        
+        // Add error styling
+        field.classList.add('error');
+        
+        // Add error message
+        const errorDiv = document.createElement('div');
+        errorDiv.className = 'error-message';
+        errorDiv.textContent = message;
+        formGroup.appendChild(errorDiv);
+        
+        // Remove error on focus
+        field.addEventListener('focus', function() {
+            field.classList.remove('error');
+            const errorMsg = formGroup.querySelector('.error-message');
+            if (errorMsg) {
+                errorMsg.remove();
+            }
+        });
+    }
+    
+    function showError(message) {
+        // Create or update general error message
+        let errorDiv = document.querySelector('.general-error');
+        if (!errorDiv) {
+            errorDiv = document.createElement('div');
+            errorDiv.className = 'general-error';
+            feedbackForm.insertBefore(errorDiv, feedbackForm.firstChild);
+        }
+        errorDiv.textContent = message;
+        errorDiv.style.display = 'block';
+        
+        // Hide after 5 seconds
+        setTimeout(() => {
+            errorDiv.style.display = 'none';
+        }, 5000);
+    }
+    
+    function showSuccess(message) {
+        // Create success message
+        const successDiv = document.createElement('div');
+        successDiv.className = 'success-message';
+        successDiv.innerHTML = `<i class="fas fa-check-circle"></i> ${message}`;
+        feedbackForm.insertBefore(successDiv, feedbackForm.firstChild);
+        
+        // Hide after 5 seconds
+        setTimeout(() => {
+            successDiv.remove();
+        }, 5000);
+    }
+    
+    function handleFormSubmission(data, submitBtn, originalText) {
+        // Simulate successful submission
+        // In a real application, you would send data to your server here
+        
+        try {
+            // Reset form
+            feedbackForm.reset();
+            ratingInput.value = '';
+            ratingText.textContent = 'Click to rate';
+            updateStars(0);
+            
+            // Show success message
+            showSuccess('Thank you for your feedback! We appreciate your input.');
+            
+            // Reset button
+            submitBtn.innerHTML = originalText;
+            submitBtn.disabled = false;
+            
+            // Log data for debugging (remove in production)
+            console.log('Feedback submitted:', data);
+            
+        } catch (error) {
+            showError('Something went wrong. Please try again.');
+            submitBtn.innerHTML = originalText;
+            submitBtn.disabled = false;
+        }
+    }
+    
+    function isValidEmail(email) {
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        return emailRegex.test(email);
+    }
+    
+    // Phone number formatting (optional)
+    const phoneInput = document.getElementById('phone');
+    if (phoneInput) {
+        phoneInput.addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\D/g, '');
+            if (value.length >= 10) {
+                value = value.substring(0, 10);
+                e.target.value = value.replace(/(\d{3})(\d{3})(\d{4})/, '$1-$2-$3');
+            }
+        });
+    }
+    
+    // Smooth scrolling to feedback section
+    const contactLinks = document.querySelectorAll('a[href="#fifth"]');
+    contactLinks.forEach(link => {
+        link.addEventListener('click', function(e) {
+            e.preventDefault();
+            document.getElementById('fifth').scrollIntoView({
+                behavior: 'smooth'
+            });
+        });
+    });
+});
+
+    </script>
+
+</body>
+</html>

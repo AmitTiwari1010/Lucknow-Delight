@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luk-Jin Restaurant - Lucknow Delights</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #565554;
+        }
+
+        /* Navigation - Matching main site */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            position: fixed;
+            background-color: #565554;
+            height: 65px;
+            padding: 0 20px;
+            box-sizing: border-box;
+            z-index: 1000;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            height: 100%;
+        }
+
+        .logo img {
+            height: 50px;
+            width: auto;
+            object-fit: contain;
+        }
+
+        .nav-menu ul {
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            list-style-type: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .nav-menu ul li {
+            display: flex;
+            align-items: center;
+            padding: 20px 15px;
+            font-size: 18px;
+            cursor: pointer;
+            margin: 0 5px;
+        }
+
+        .nav-menu li a {
+            color: #F5D7DB;
+            text-decoration: none;
+        }
+
+        .nav-menu .icon {
+            color: #F5D7DB;
+            margin-right: 5px;
+            font-size: 20px;
+        }
+
+        .nav-menu li:hover a {
+            color: darkorange;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), 
+                        url('images/lukjin1.webp') center/cover;
+            height: 60vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            padding-top: 65px;
+        }
+
+        .hero-content h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.7);
+            color: #eeab00;
+        }
+
+        .hero-content p {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            color: #F5D7DB;
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 12px 24px;
+            background: rgba(255, 111, 97, 0.9);
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .back-btn:hover {
+            background: #e55a4f;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 111, 97, 0.4);
+        }
+
+        /* Main Content */
+        .main-content {
+            padding: 40px 20px;
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        /* Image Gallery */
+        .gallery-section {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .gallery-section h2 {
+            color: #333;
+            font-size: 2rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .slider {
+            width: 100%;
+            max-width: 100%;
+            margin: 0 auto;
+            overflow: hidden;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            position: relative;
+        }
+
+        .slide {
+            display: none;
+            width: 100%;
+        }
+
+        .slide.active {
+            display: block;
+        }
+
+        .slide img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+        }
+
+        .slider-controls {
+            position: absolute;
+            bottom: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 8px;
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.5);
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .dot.active {
+            background: #ff6f61;
+        }
+
+        /* Restaurant Info */
+        .info-section {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .info-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .info-card h2 {
+            color: #ff6f61;
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .rating-overview {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .rating-score {
+            font-size: 3rem;
+            font-weight: bold;
+            color: #ff6f61;
+            margin-bottom: 10px;
+        }
+
+        .stars {
+            margin-bottom: 10px;
+        }
+
+        .stars .fa-star {
+            color: #ffd700;
+            font-size: 1.2rem;
+            margin: 0 2px;
+        }
+
+        .stars .fa-star:not(.checked) {
+            color: #ddd;
+        }
+
+        .review-count {
+            font-size: 1.1rem;
+            color: #666;
+            margin-bottom: 5px;
+        }
+
+        .ranking {
+            font-size: 1rem;
+            color: #ff6f61;
+            font-weight: bold;
+        }
+
+        .detailed-ratings {
+            margin-top: 20px;
+        }
+
+        .rating-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding: 10px;
+            background: rgba(255, 111, 97, 0.05);
+            border-radius: 10px;
+        }
+
+        .rating-label {
+            font-weight: bold;
+            color: #333;
+        }
+
+        .rating-score-small {
+            font-weight: bold;
+            color: #ff6f61;
+            margin-right: 10px;
+        }
+
+        .circles {
+            display: flex;
+            gap: 3px;
+        }
+
+        .fa-circle.checked {
+            color: #ff6f61;
+        }
+
+        .fa-circle:not(.checked) {
+            color: #ddd;
+        }
+
+        /* Restaurant Details */
+        .details-grid {
+            display: grid;
+            gap: 15px;
+        }
+
+        .detail-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            padding: 15px;
+            background: rgba(255, 111, 97, 0.05);
+            border-radius: 10px;
+            border-left: 4px solid #ff6f61;
+        }
+
+        .detail-item i {
+            color: #ff6f61;
+            margin-top: 3px;
+            font-size: 1.1rem;
+        }
+
+        .detail-content h4 {
+            margin: 0 0 5px 0;
+            color: #333;
+            font-size: 1.1rem;
+        }
+
+        .detail-content p {
+            margin: 0;
+            color: #666;
+            line-height: 1.4;
+        }
+
+        /* Contact Section */
+        .contact-section {
+            grid-column: 1 / -1;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            margin-top: 20px;
+        }
+
+        .contact-section h2 {
+            color: #ff6f61;
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px;
+            background: rgba(255, 111, 97, 0.05);
+            border-radius: 10px;
+        }
+
+        .contact-item i {
+            color: #ff6f61;
+            font-size: 1.2rem;
+            width: 20px;
+        }
+
+        .map-container {
+            border-radius: 15px;
+            overflow: hidden;
+            height: 250px;
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* Responsive Design */
+        @media screen and (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+                padding: 20px 15px;
+                gap: 20px;
+            }
+
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-content p {
+                font-size: 1.2rem;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-menu ul li {
+                padding: 15px 8px;
+                font-size: 16px;
+                margin: 0 3px;
+            }
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+            justify-content: center;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: #ff6f61;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #e55a4f;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: #ff6f61;
+            border: 2px solid #ff6f61;
+        }
+
+        .btn-secondary:hover {
+            background: #ff6f61;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">
+            <img src="images/LOGO.png" alt="Lucknow Delights Logo">
+        </div>
+        
+        <div class="nav-menu">
+            <ul> 
+                <li><span class="fa fa-home icon"></span><a href="index.html#home">Home</a></li>
+                <li><span class="fa fa-utensils icon"></span><a href="index.html#second">Restaurants</a></li>
+                <li><span class="fa fa-concierge-bell icon"></span><a href="index.html#third">Menu</a></li>
+                <li><span class="fa fa-map-marker-alt icon"></span><a href="index.html#fourth">Places</a></li>
+                <li><span class="fa fa-envelope icon"></span><a href="index.html#fifth">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="hero-content">
+            <h1><b>Luk-Jin Restaurant</b></h1>
+            <p>Authentic Asian & Chinese Culinary Journey</p>
+            <a href="index.html#second" class="back-btn">
+                <i class="fas fa-arrow-left"></i> Back to Restaurants
+            </a>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Image Gallery -->
+        <div class="gallery-section">
+            <h2><i class="fas fa-images"></i> Restaurant Gallery</h2>
+            <div class="slider">
+                <div class="slide active">
+                    <img src="images/lukjin1.webp" alt="Luk-Jin Restaurant Interior">
+                </div>
+                <div class="slide">
+                    <img src="images/luk jin 14.jpg" alt="Luk-Jin Restaurant Dining">
+                </div>
+                <div class="slide">
+                    <img src="images/lukjin2.jpg" alt="Luk-Jin Restaurant Food">
+                </div>
+                <div class="slide">
+                    <img src="images/lukjin4.webp" alt="Luk-Jin Restaurant Ambiance">
+                </div>
+                <div class="slide">
+                    <img src="images/luk jin 3.jpg" alt="Luk-Jin Restaurant Dishes">
+                </div>
+                
+                <div class="slider-controls">
+                    <span class="dot active" onclick="currentSlide(1)"></span>
+                    <span class="dot" onclick="currentSlide(2)"></span>
+                    <span class="dot" onclick="currentSlide(3)"></span>
+                    <span class="dot" onclick="currentSlide(4)"></span>
+                    <span class="dot" onclick="currentSlide(5)"></span>
+                </div>
+            </div>
+
+            <div class="action-buttons">
+                <a href="tel:+915224261120" class="btn btn-primary">
+                    <i class="fas fa-phone"></i> Call Now
+                </a>
+                <a href="#" class="btn btn-secondary">
+                    <i class="fas fa-directions"></i> Get Directions
+                </a>
+            </div>
+        </div>
+
+        <!-- Restaurant Information -->
+        <div class="info-section">
+            <!-- Ratings Card -->
+            <div class="info-card">
+                <h2><i class="fas fa-star"></i> Ratings & Reviews</h2>
+                
+                <div class="rating-overview">
+                    <div class="rating-score">4.0</div>
+                    <div class="stars">
+                        <span class="fa fa-star checked"></span>
+                        <span class="fa fa-star checked"></span>
+                        <span class="fa fa-star checked"></span>
+                        <span class="fa fa-star checked"></span>
+                        <span class="fa fa-star"></span>
+                    </div>
+                    <div class="review-count">Based on 654 reviews</div>
+                    <div class="ranking">#17 of best restaurants in Lucknow</div>
+                </div>
+
+                <div class="detailed-ratings">
+                    <div class="rating-item">
+                        <span class="rating-label">FOOD</span>
+                        <div style="display: flex; align-items: center;">
+                            <span class="rating-score-small">5.0</span>
+                            <div class="circles">
+                                <span class="fa fa-circle checked"></span>
+                                <span class="fa fa-circle checked"></span>
+                                <span class="fa fa-circle checked"></span>
+                                <span class="fa fa-circle checked"></span>
+                                <span class="fa fa-circle checked"></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="rating-item">
+                        <span class="rating-label">SERVICE</span>
+                        <div style="display: flex; align-items: center;">
+                            <span class="rating-score-small">4.0</span>
+                            <div class="circles">
+                                <span class="fa fa-circle checked"></span>
+                                <span class="fa fa-circle checked"></span>
+                                <span class="fa fa-circle checked"></span>
+                                <span class="fa fa-circle checked"></span>
+                                <span class="fa fa-circle"></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="rating-item">
+                        <span class="rating-label">VALUE</span>
+                        <div style="display: flex; align-items: center;">
+                            <span class="rating-score-small">4.0</span>
+                            <div class="circles">
+                                <span class="fa fa-circle checked"></span>
+                                <span class="fa fa-circle checked"></span>
+                                <span class="fa fa-circle checked"></span>
+                                <span class="fa fa-circle checked"></span>
+                                <span class="fa fa-circle"></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="rating-item">
+                        <span class="rating-label">ATMOSPHERE</span>
+                        <div style="display: flex; align-items: center;">
+                            <span class="rating-score-small">5.0</span>
+                            <div class="circles">
+                                <span class="fa fa-circle checked"></span>
+                                <span class="fa fa-circle checked"></span>
+                                <span class="fa fa-circle checked"></span>
+                                <span class="fa fa-circle checked"></span>
+                                <span class="fa fa-circle checked"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Details Card -->
+            <div class="info-card">
+                <h2><i class="fas fa-info-circle"></i> Restaurant Details</h2>
+                
+                <div class="details-grid">
+                    <div class="detail-item">
+                        <i class="fas fa-utensils"></i>
+                        <div class="detail-content">
+                            <h4>Cuisines</h4>
+                            <p>Asian, Chinese</p>
+                        </div>
+                    </div>
+                    
+                    <div class="detail-item">
+                        <i class="fas fa-leaf"></i>
+                        <div class="detail-content">
+                            <h4>Special Diets</h4>
+                            <p>Vegetarian Friendly, Vegan Options Available</p>
+                        </div>
+                    </div>
+                    
+                    <div class="detail-item">
+                        <i class="fas fa-clock"></i>
+                        <div class="detail-content">
+                            <h4>Meals</h4>
+                            <p>Breakfast, Brunch, Lunch, Dinner</p>
+                        </div>
+                    </div>
+                    
+                    <div class="detail-item">
+                        <i class="fas fa-concierge-bell"></i>
+                        <div class="detail-content">
+                            <h4>Features</h4>
+                            <p>Takeout, Seating, Table Service</p>
+                        </div>
+                    </div>
+
+                    <div class="detail-item">
+                        <i class="fas fa-rupee-sign"></i>
+                        <div class="detail-content">
+                            <h4>Price Range</h4>
+                            <p>₹₹₹ - Upscale Pricing</p>
+                        </div>
+                    </div>
+
+                    <div class="detail-item">
+                        <i class="fas fa-users"></i>
+                        <div class="detail-content">
+                            <h4>Atmosphere</h4>
+                            <p>Elegant Dining, Hotel Restaurant, Fine Asian Cuisine</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Contact & Location -->
+        <div class="contact-section">
+            <h2><i class="fas fa-map-marker-alt"></i> Location & Contact</h2>
+            
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <strong>Address</strong><br>
+                            Vibhuti Khand, Gomti Nagar<br>
+                            Hyatt Lucknow<br>
+                            Lucknow, Uttar Pradesh 226010
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <strong>Phone</strong><br>
+                            +91 522 426 1120
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <i class="fas fa-clock"></i>
+                        <div>
+                            <strong>Hours</strong><br>
+                            Daily: 7:00 PM - 11:30 PM
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <i class="fas fa-hotel"></i>
+                        <div>
+                            <strong>Location</strong><br>
+                            Located in Hyatt Hotel
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="map-container">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3559.1835942236!2d81.00287457489341!3d26.865907462101447!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x399be3b93538fa8d%3A0x50f96c34d36b67b!2sChina%20House!5e0!3m2!1sen!2sin!4v1707040643763!5m2!1sen!2sin" 
+                            allowfullscreen="" 
+                            loading="lazy" 
+                            referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let slideIndex = 0;
+        const slides = document.getElementsByClassName("slide");
+        const dots = document.getElementsByClassName("dot");
+
+        function showSlide(index) {
+            // Hide all slides
+            for (let i = 0; i < slides.length; i++) {
+                slides[i].classList.remove("active");
+                dots[i].classList.remove("active");
+            }
+            
+            // Show current slide
+            slides[index].classList.add("active");
+            dots[index].classList.add("active");
+        }
+
+        function currentSlide(index) {
+            slideIndex = index - 1;
+            showSlide(slideIndex);
+        }
+
+        function nextSlide() {
+            slideIndex = (slideIndex + 1) % slides.length;
+            showSlide(slideIndex);
+        }
+
+        // Auto-advance slides
+        setInterval(nextSlide, 4000);
+
+        // Initialize
+        showSlide(0);
+    </script>
+</body>
+</html>
